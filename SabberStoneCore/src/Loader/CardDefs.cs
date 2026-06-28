@@ -77,6 +77,7 @@ namespace SabberStoneCore.src.Loader
 			LootapaloozaCardsGen.AddAll(_cardDefsDic);
 
 			HofCardsGen.AddAll(_cardDefsDic);
+			FirebatNaxxCardsGen.AddAll(_cardDefsDic);
 
 			// Tavern Brawl
 			//TbCardsGen.AddAll(_powerDic);

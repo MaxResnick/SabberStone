@@ -19,6 +19,80 @@ namespace SabberStoneBasicAI.Meta
 	public class Decks
 	{
 		/// <summary>
+		/// Firebat's Combo Druid from the 2014 World Championship/Naxxramas-era lineup.
+		/// </summary>
+		public static List<Card> FirebatNaxxComboDruid => new List<Card>()
+		{
+			Cards.FromId("FB_Champs_EX1_169"),
+			Cards.FromId("FB_Champs_EX1_169"),
+			Cards.FromId("CS2_013"),
+			Cards.FromId("CS2_013"),
+			Cards.FromId("EX1_154"),
+			Cards.FromId("EX1_154"),
+			Cards.FromId("CS2_011"),
+			Cards.FromId("CS2_011"),
+			Cards.FromId("CS2_012"),
+			Cards.FromId("CS2_012"),
+				Cards.FromId("FB_Champs_EX1_166"),
+				Cards.FromId("FB_Champs_EX1_166"),
+			Cards.FromId("EX1_571"),
+			Cards.FromId("FB_Champs_EX1_165"),
+			Cards.FromId("FB_Champs_EX1_165"),
+			Cards.FromId("FB_Champs_NEW1_008"),
+			Cards.FromId("FB_Champs_NEW1_008"),
+			Cards.FromId("EX1_573"),
+			Cards.FromId("EX1_058"),
+			Cards.FromId("FP1_005"),
+			Cards.FromId("FP1_005"),
+			Cards.FromId("FB_Champs_EX1_005"),
+			Cards.FromId("CS2_182"),
+			Cards.FromId("CS2_182"),
+			Cards.FromId("EX1_002"),
+			Cards.FromId("EX1_284"),
+			Cards.FromId("FP1_030"),
+			Cards.FromId("FP1_008"),
+			Cards.FromId("FP1_008"),
+			Cards.FromId("EX1_110")
+		};
+
+		/// <summary>
+		/// Firebat's Zoo Warlock from the 2014 World Championship/Naxxramas-era lineup.
+		/// </summary>
+		public static List<Card> FirebatNaxxZooWarlock => new List<Card>()
+		{
+			Cards.FromId("EX1_319"),
+			Cards.FromId("EX1_319"),
+			Cards.FromId("EX1_316"),
+			Cards.FromId("EX1_308"),
+			Cards.FromId("EX1_308"),
+			Cards.FromId("CS2_065"),
+			Cards.FromId("CS2_065"),
+			Cards.FromId("EX1_304"),
+			Cards.FromId("EX1_310"),
+			Cards.FromId("EX1_310"),
+			Cards.FromId("FB_Champs_CS2_188"),
+			Cards.FromId("FB_Champs_CS2_188"),
+			Cards.FromId("FB_Champs_EX1_029"),
+			Cards.FromId("FB_Champs_EX1_029"),
+			Cards.FromId("FB_Champs_FP1_028"),
+			Cards.FromId("FB_Champs_FP1_028"),
+			Cards.FromId("EX1_162"),
+			Cards.FromId("EX1_162"),
+			Cards.FromId("FP1_002"),
+			Cards.FromId("FP1_002"),
+			Cards.FromId("FB_Champs_NEW1_019"),
+			Cards.FromId("FB_Champs_NEW1_019"),
+			Cards.FromId("FP1_007"),
+			Cards.FromId("FP1_007"),
+			Cards.FromId("FB_Champs_EX1_556"),
+			Cards.FromId("FB_Champs_EX1_556"),
+			Cards.FromId("EX1_046"),
+			Cards.FromId("EX1_093"),
+			Cards.FromId("EX1_093"),
+			Cards.FromId("FP1_030")
+		};
+
+		/// <summary>
 		/// Questing Miracle Rogue Deck List Guide (January 2017, Standard) – Season 34
 		/// http://www.hearthstonetopdecks.com/decks/miracle-pirate-rogue-deck-list-guide-standard/
 		/// </summary>

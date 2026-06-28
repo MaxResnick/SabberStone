@@ -15,6 +15,8 @@ namespace SabberStoneBasicAI.Meta
 {
 	public enum DeckTypes
 	{
+		FirebatNaxxComboDruid,
+		FirebatNaxxZooWarlock,
 		AggroPirateWarrior,
 		MurlocDruid,
 		MidrangeJadeShaman,

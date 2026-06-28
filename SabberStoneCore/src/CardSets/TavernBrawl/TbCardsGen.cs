@@ -12,8 +12,13 @@
 // GNU Affero General Public License for more details.
 #endregion
 using System.Collections.Generic;
+using SabberStoneCore.Auras;
+using SabberStoneCore.Conditions;
 using SabberStoneCore.Enchants;
 using SabberStoneCore.Enums;
+using SabberStoneCore.Tasks;
+using SabberStoneCore.Tasks.SimpleTasks;
+using SabberStoneCore.Triggers;
 using SabberStoneCore.src.Loader;
 // ReSharper disable RedundantEmptyObjectOrCollectionInitializer
 
@@ -3513,9 +3518,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_EX1_165", new CardDef(new Power
 			{
-				// TODO [FB_Champs_EX1_165] Druid of the Claw && Test: Druid of the Claw_FB_Champs_EX1_165
-				//PowerTask = null,
-				//Trigger = null,
+				PowerTask = new TransformTask("FB_Champs_OG_044a", EntityType.SOURCE)
 			}));
 
 			// ----------------------------------------- MINION - DRUID
@@ -3582,9 +3585,10 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_EX1_tk9", new CardDef(new Power
 			{
-				// TODO [FB_Champs_EX1_tk9] Treant && Test: Treant_FB_Champs_EX1_tk9
-				//PowerTask = null,
-				//Trigger = null,
+				Trigger = new Trigger(TriggerType.TURN_END)
+				{
+					SingleTask = new DestroyTask(EntityType.SOURCE)
+				}
 			}));
 
 			// ----------------------------------------- MINION - DRUID
@@ -3661,9 +3665,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_EX1_165a", new CardDef(new Power
 			{
-				// TODO [FB_Champs_EX1_165a] Cat Form && Test: Cat Form_FB_Champs_EX1_165a
-				//PowerTask = null,
-				//Trigger = null,
+				PowerTask = new TransformTask("FB_Champs_EX1_165t1", EntityType.SOURCE)
 			}));
 
 			// ------------------------------------------ SPELL - DRUID
@@ -3674,9 +3676,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_EX1_165b", new CardDef(new Power
 			{
-				// TODO [FB_Champs_EX1_165b] Bear Form && Test: Bear Form_FB_Champs_EX1_165b
-				//PowerTask = null,
-				//Trigger = null,
+				PowerTask = new TransformTask("FB_Champs_EX1_165t2", EntityType.SOURCE)
 			}));
 
 			// ------------------------------------------ SPELL - DRUID
@@ -3687,9 +3687,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_EX1_169", new CardDef(new Power
 			{
-				// TODO [FB_Champs_EX1_169] Innervate && Test: Innervate_FB_Champs_EX1_169
-				//PowerTask = null,
-				//Trigger = null,
+				PowerTask = new TempManaTask(2)
 			}));
 
 			// ------------------------------------------ SPELL - DRUID
@@ -3704,9 +3702,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_EX1_571", new CardDef(new Dictionary<PlayReq, int>() {{PlayReq.REQ_NUM_MINION_SLOTS,1}}, new Power
 			{
-				// TODO [FB_Champs_EX1_571] Force of Nature && Test: Force of Nature_FB_Champs_EX1_571
-				//PowerTask = null,
-				//Trigger = null,
+				PowerTask = new SummonTask("FB_Champs_EX1_tk9", 3)
 			}));
 
 			// ------------------------------------------ SPELL - DRUID
@@ -3717,9 +3713,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_NEW1_008a", new CardDef(new Power
 			{
-				// TODO [FB_Champs_NEW1_008a] Ancient Teachings && Test: Ancient Teachings_FB_Champs_NEW1_008a
-				//PowerTask = null,
-				//Trigger = null,
+				PowerTask = new DrawTask(2)
 			}));
 
 			// ------------------------------------------ SPELL - DRUID
@@ -3733,9 +3727,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_NEW1_008b", new CardDef(new Dictionary<PlayReq, int>() {{PlayReq.REQ_TARGET_TO_PLAY,0}}, new Power
 			{
-				// TODO [FB_Champs_NEW1_008b] Ancient Secrets && Test: Ancient Secrets_FB_Champs_NEW1_008b
-				//PowerTask = null,
-				//Trigger = null,
+				PowerTask = new HealTask(5, EntityType.TARGET)
 			}));
 
 			// ------------------------------------------ SPELL - DRUID
@@ -6989,8 +6981,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_FP1_028e", new CardDef(new Power
 			{
-				// TODO [FB_Champs_FP1_028e] Darkness Calls && Test: Darkness Calls_FB_Champs_FP1_028e
-				//Enchant = Enchants.Enchants.GetAutoEnchantFromText("FB_Champs_FP1_028e")
+				Enchant = new OngoingEnchant(Effects.AttackHealth_N(1))
 			}));
 
 			// ---------------------------------- ENCHANTMENT - NEUTRAL
@@ -9645,9 +9636,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_CS2_188", new CardDef(new Dictionary<PlayReq, int>() {{PlayReq.REQ_TARGET_IF_AVAILABLE,0},{PlayReq.REQ_MINION_TARGET,0}}, new Power
 			{
-				// TODO [FB_Champs_CS2_188] Abusive Sergeant && Test: Abusive Sergeant_FB_Champs_CS2_188
-				//PowerTask = null,
-				//Trigger = null,
+				PowerTask = new AddEnchantmentTask("CS2_188o", EntityType.TARGET)
 			}));
 
 			// --------------------------------------- MINION - NEUTRAL
@@ -9666,9 +9655,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_EX1_005", new CardDef(new Dictionary<PlayReq, int>() {{PlayReq.REQ_TARGET_IF_AVAILABLE,0},{PlayReq.REQ_MINION_TARGET,0},{PlayReq.REQ_TARGET_MIN_ATTACK,7}}, new Power
 			{
-				// TODO [FB_Champs_EX1_005] Big Game Hunter && Test: Big Game Hunter_FB_Champs_EX1_005
-				//PowerTask = null,
-				//Trigger = null,
+				PowerTask = new DestroyTask(EntityType.TARGET)
 			}));
 
 			// --------------------------------------- MINION - NEUTRAL
@@ -9682,9 +9669,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_EX1_029", new CardDef(new Power
 			{
-				// TODO [FB_Champs_EX1_029] Leper Gnome && Test: Leper Gnome_FB_Champs_EX1_029
-				//PowerTask = null,
-				//Trigger = null,
+				DeathrattleTask = new DamageTask(2, EntityType.OP_HERO)
 			}));
 
 			// --------------------------------------- MINION - NEUTRAL
@@ -9711,9 +9696,7 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_EX1_556", new CardDef(new Power
 			{
-				// TODO [FB_Champs_EX1_556] Harvest Golem && Test: Harvest Golem_FB_Champs_EX1_556
-				//PowerTask = null,
-				//Trigger = null,
+				DeathrattleTask = new SummonTask("FB_Champs_skele21", SummonSide.DEATHRATTLE)
 			}));
 
 			// --------------------------------------- MINION - NEUTRAL
@@ -9727,10 +9710,13 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_FP1_028", new CardDef(new Power
 			{
-				// TODO [FB_Champs_FP1_028] Undertaker && Test: Undertaker_FB_Champs_FP1_028
 				InfoCardId = "FB_Champs_FP1_028e",
-				//PowerTask = null,
-				//Trigger = null,
+				Trigger = new Trigger(TriggerType.SUMMON)
+				{
+					TriggerSource = TriggerSource.FRIENDLY,
+					Condition = SelfCondition.IsDeathrattleMinion,
+					SingleTask = new AddEnchantmentTask("FB_Champs_FP1_028e", EntityType.SOURCE)
+				}
 			}));
 
 			// --------------------------------------- MINION - NEUTRAL
@@ -9834,9 +9820,11 @@ namespace SabberStoneCore.CardSets.TavernBrawl
 			// --------------------------------------------------------
 			cards.Add("FB_Champs_NEW1_019", new CardDef(new Power
 			{
-				// TODO [FB_Champs_NEW1_019] Knife Juggler && Test: Knife Juggler_FB_Champs_NEW1_019
-				//PowerTask = null,
-				//Trigger = null,
+				Trigger = new Trigger(TriggerType.AFTER_SUMMON)
+				{
+					TriggerSource = TriggerSource.MINIONS_EXCEPT_SELF,
+					SingleTask = ComplexTask.DamageRandomTargets(1, EntityType.ENEMIES, 1)
+				}
 			}));
 
 			// --------------------------------------- MINION - NEUTRAL

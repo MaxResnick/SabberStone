@@ -296,14 +296,15 @@ namespace SabberStoneCore.CardSets.Standard
 			// [EX1_571] Force of Nature - COST:5
 			// - Fac: neutral, Set: expert1, Rarity: epic
 			// --------------------------------------------------------
-			// Text: Summon three 2/2 Treants.
+			// Text: Summon three 2/2 Treants with
+			//       <b>Charge</b> that die at the end of the turn.
 			// --------------------------------------------------------
 			// PlayReq:
 			// - REQ_NUM_MINION_SLOTS = 1
 			// --------------------------------------------------------
 			cards.Add("EX1_571", new CardDef(new Dictionary<PlayReq, int>() {{PlayReq.REQ_NUM_MINION_SLOTS,1}}, new Power
 			{
-				PowerTask = new SummonTask("EX1_158t", 3)
+				PowerTask = new SummonTask("FB_Champs_EX1_tk9", 3)
 			}));
 
 			// ------------------------------------------ SPELL - DRUID
